@@ -38,7 +38,7 @@ const guardianFootball = defineSource(async () => {
   }
 
   // 兜底:Google News RSS 的 Guardian 片段
-  const q = "(football OR soccer) site:theguardian.com when:2d"
+  const q = "site:theguardian.com/football when:2d"
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`
   const g = await rss2json(url)
   if (!g?.items.length) throw new Error("Cannot fetch guardian football rss")
