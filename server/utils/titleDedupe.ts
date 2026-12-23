@@ -25,7 +25,8 @@ function cnNorm(t: string): string {
     .replace(/_新浪新闻$/, "")
     .replace(/(?:\|[^|]{1,12})+$/, "")
     .toLowerCase()
-    .replace(/[\s\W_]+/g, "")
+    // 注意:JS 的 \W 只识别 ASCII,不能用它剥标点(会连中文一起删掉)——用 Unicode 类别只去空白/标点/符号/下划线
+    .replace(/[\s\p{P}\p{S}_]+/gu, "")
 }
 
 function enWords(t: string): Set<string> {
