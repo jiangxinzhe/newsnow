@@ -10,6 +10,10 @@ const QUERIES: Record<string, string> = {
   "gnews-transfer": "(英超 OR 西甲 OR 意甲 OR 德甲 OR 法甲 OR 欧冠) (转会 OR 签约 OR 租借 OR 续约) -直播 -观看 -无插件 -免费 when:2d",
   // 国足/中超/女足(排除直播导航 + 中超控股等股票误伤)
   "gnews-china": "(国足 OR 中国男足 OR 中超联赛 OR 中国女足) -直播 -观看 -无插件 -免费 -高清 -中超控股 -股票 -股份 -中标 when:2d",
+  // 英超专项(2026-12-23 用户拍板:替换懂球帝联赛子榜)
+  "gnews-epl": "(英超 OR 英格兰足球超级联赛) -直播 -观看 -无插件 -免费 -高清 -新浪彩票 when:2d",
+  // 欧冠专项(排除乒乓球"欧冠"与直播导航噪声)
+  "gnews-ucl": "(欧冠 OR 欧洲冠军联赛) (足球 OR 英超 OR 西甲 OR 意甲 OR 德甲 OR 法甲 OR 皇马 OR 巴萨 OR 拜仁 OR 利物浦) -直播 -观看 -无插件 -免费 -高清 -樊振东 -乒乓球 -桌球 when:2d",
 }
 
 const BLOCK_SOURCES = new Set([
@@ -21,10 +25,11 @@ const BLOCK_SOURCES = new Set([
   "直播网",
   "TradingView",
   "东方财富",
+  "新浪彩票",
 ])
 
 // 直播导航/SEO 垃圾与股票同名误伤
-const BLOCK_TITLE_RE = /直播|在线观看|无插件|免费观看|高清观看|视频直播|赛事直播|直播平台|安卓网|下载|中超控股|股票|涨停|中标|营收|注册资本/
+const BLOCK_TITLE_RE = /直播|在线观看|无插件|免费观看|高清观看|视频直播|赛事直播|直播平台|安卓网|下载|中超控股|股票|涨停|中标|营收|注册资本|COMPETITION_NAME|# HOME_/
 
 const PER_SOURCE_MAX = 4
 const MAX_ITEMS = 30
@@ -89,4 +94,6 @@ function newsOf(id: string) {
 export default defineSource({
   "gnews-transfer": newsOf("gnews-transfer"),
   "gnews-china": newsOf("gnews-china"),
+  "gnews-epl": newsOf("gnews-epl"),
+  "gnews-ucl": newsOf("gnews-ucl"),
 })
