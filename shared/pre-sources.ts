@@ -129,8 +129,11 @@ export const originSources = {
         type: "hottest",
       },
       soccer: {
-        title: "足球区热帖",
+        // 2026-12-23 治理:bbs.hupu.com/soccer 足球区已基本停更(最新帖 12-05,满是"记忆"连载/0 回复帖),
+        // 改抓 soccer.hupu.com 足球新闻频道(编辑/流言板,时效与信息密度都高得多),id 保持不变避免破坏已有设置
+        title: "足球",
         type: "hottest",
+        home: "https://soccer.hupu.com/",
       },
     },
   },
@@ -189,6 +192,35 @@ export const originSources = {
     column: "sports",
     color: "orange",
     home: "https://news.zhibo8.cc",
+  },
+  // 自定义源(2026-12-23 热点源补强):直播吧足球频道——首页源 NBA/综合占比高,足球频道纯足球且时效高
+  "zhibo8-soccer": {
+    name: "直播吧",
+    title: "足球",
+    type: "hottest",
+    column: "sports",
+    color: "orange",
+    home: "https://news.zhibo8.cc/zuqiu/",
+  },
+  // 自定义源(2026-12-23 热点源补强):Google News RSS 关键词主题源——聚合虎扑/懂球帝/新浪/搜狐等,
+  // 按主题主动取料(转会窗、国足/中超),带来源/标题白黑名单过滤(见 gnews.ts)
+  "gnews-transfer": {
+    name: "Google新闻",
+    title: "足球转会",
+    type: "realtime",
+    column: "sports",
+    color: "blue",
+    home: "https://news.google.com/",
+    interval: Time.Common,
+  },
+  "gnews-china": {
+    name: "Google新闻",
+    title: "国足·中超",
+    type: "realtime",
+    column: "sports",
+    color: "blue",
+    home: "https://news.google.com/",
+    interval: Time.Common,
   },
   "aihot": {
     name: "AIHOT",
