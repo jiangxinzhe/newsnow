@@ -250,6 +250,16 @@ export const originSources = {
     home: "https://www.bbc.com/sport/football",
     interval: Time.Common,
   },
+  // 自定义源(2026-12-23 用户拍板):The Guardian Football RSS(英文深度/战术评论;RSS 实测 200 稳定)
+  "guardian-football": {
+    name: "The Guardian",
+    title: "足球",
+    type: "realtime",
+    column: "sports",
+    color: "blue",
+    home: "https://www.theguardian.com/football",
+    interval: Time.Common,
+  },
   "aihot": {
     name: "AIHOT",
     type: "realtime",
