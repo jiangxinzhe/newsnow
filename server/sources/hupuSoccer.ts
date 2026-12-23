@@ -1,3 +1,4 @@
+import { dedupeSimilarTitles } from "../utils/titleDedupe"
 // 自定义源(路线2 2026-09-26 上线;2026-12-23 治理换页):
 // 旧抓取目标 bbs.hupu.com/soccer 足球区已基本停更(最新帖 12-05,列表被"记忆"系列/0 回复个人连载占满),
 // 改抓 soccer.hupu.com 足球新闻频道——编辑/流言板资讯(阿斯/图片报/克洛普等),时效与信息密度都高;
@@ -44,7 +45,7 @@ const soccer = defineSource(async () => {
     push(match[1], match[2])
   }
 
-  return result
+  return dedupeSimilarTitles(result)
 })
 
 export default defineSource({

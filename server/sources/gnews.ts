@@ -1,4 +1,5 @@
 import type { NewsItem } from "@shared/types"
+import { dedupeSimilarTitles } from "../utils/titleDedupe"
 
 // 自定义源(2026-12-23 热点源补强):Google News RSS 关键词主题源
 // 背景:现有体育源全是"榜单型"(首页热榜/联赛 tab),被动等料;这里按主题主动取料(转会窗、国足/中超),
@@ -29,7 +30,8 @@ const BLOCK_SOURCES = new Set([
 ])
 
 // 直播导航/SEO 垃圾与股票同名误伤
-const BLOCK_TITLE_RE = /直播|在线观看|无插件|免费观看|高清观看|视频直播|赛事直播|直播平台|安卓网|下载|中超控股|股票|涨停|中标|营收|注册资本|COMPETITION_NAME|# HOME_/
+// v2.53.7:补话题帖/壁纸帖过滤(#话题、壁纸、超话、视频号、微博视频) —— Google·英超曾混入 #足球壁纸# / 微博超话帖
+const BLOCK_TITLE_RE = /直播|在线观看|无插件|免费观看|高清观看|视频直播|赛事直播|直播平台|安卓网|下载|中超控股|股票|涨停|中标|营收|注册资本|COMPETITION_NAME|# HOME_|#|壁纸|超话|视频号|微博视频/
 
 const PER_SOURCE_MAX = 4
 const MAX_ITEMS = 30
@@ -87,7 +89,8 @@ function newsOf(id: string) {
       })
       if (out.length >= MAX_ITEMS) break
     }
-    return out
+    // 同源近重复标题去重(例:同一条"巴萨防线"两种措辞 / 维拉夏窗同文两版)
+    return dedupeSimilarTitles(out)
   })
 }
 

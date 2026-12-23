@@ -1,3 +1,4 @@
+import { dedupeSimilarTitles } from "../utils/titleDedupe"
 // 自定义源(2026-12-23 热点源补强):直播吧·足球频道(news.zhibo8.cc/zuqiu/)
 // 与 zhibo8 首页源同款 HTML 锚点解析,仅换频道页——首页 NBA/综合占比高,足球频道纯足球且当天持续更新
 interface HotItem {
@@ -39,7 +40,7 @@ const soccer = defineSource(async () => {
     })
     if (result.length >= 30) break
   }
-  return result
+  return dedupeSimilarTitles(result)
 })
 
 export default defineSource({
